@@ -6,7 +6,7 @@
 ## Vigenere3d (Crypto, 100pt, @m0riiiii)
 
 > Vigenere3d
-```
+```py
 ----- Vigenere3d.py
 import sys
 def _l(idx, s):
@@ -81,7 +81,7 @@ f0f1f2f3f4f5f6 = SECCON{
 
 z3を使って解いた
 
-```
+```py
 from z3 import *
 
 def _l(idx, s):
@@ -177,7 +177,7 @@ pub2.pubについても同様にn,eを取得する
 その方針で計算すると秘密鍵が求められる
 rsatool.pyを使用してpemファイルを作成
 
-```
+```py
 import gmpy
 
 e1 = 65537
@@ -215,7 +215,7 @@ SECCON{1234567890ABCDEF}
 
 > This one line of C program works on Linux Desktop. What is this movie's title?
 > Please answer the flag as SECCON{MOVIES_TITLE}, replace all alphabets with capital letters, and spaces with underscores.
-```
+```c
 main(t,i,j){unsigned char p[]="###<f_YM\204g_YM\204g_Y_H #<f_YM\204g_YM\204g_Y_H #+-?[WKAMYJ/7 #+-?[WKgH #+-?[WKAMYJ/7hk\206\203tk\\YJAfkkk";for(i=0;t=1;i=(i+1)%(sizeof(p)-1)){double x=pow(1.05946309435931,p[i]/6+13);for(j=1+p[i]%6;t++%(8192/j);)putchar(t>>5|(int)(t*x));}}
 ```
 
@@ -231,7 +231,7 @@ main(t,i,j){unsigned char p[]="###<f_YM\204g_YM\204g_Y_H #<f_YM\204g_YM\204g_Y_H
 どうかの確認は PIL で読み込めるかどうかで正しく復元できたかが分かるの
 で、すべてのビットについて1bit反転を試せばいいだけ。
 
-```solve.py
+```py
 from PIL import Image
 import os
 import sys
@@ -359,7 +359,7 @@ $rdx = NULL
 他のレジスタは`pop` で普通に読みこませれば OK.
 
 エクスプロイトコード
-```
+```py
 from pwn import *
 
 binary = 'baby_stack'
@@ -496,7 +496,7 @@ JavaScript で実装されていて、ソース内に各面の画像の URL が�
 
 実装は以下のとおり。
 
-```
+```py
 import re
 import urllib
 import urllib.request
