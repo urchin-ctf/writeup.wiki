@@ -6,25 +6,27 @@
 ## Vigenere3d (Crypto, 100pt, @m0riiiii)
 
 > Vigenere3d
-> ----- Vigenere3d.py
-> import sys
-> def _l(idx, s):
->     return s[idx:] + s[:idx]
-> def main(p, k1, k2):
->     s = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdefghijklmnopqrstuvwxyz_{}"
->     t = [[_l((i+j) % len(s), s) for j in range(len(s))] for i in range(len(s))]
->     i1 = 0
->     i2 = 0
->     c = ""
->     for a in p:
->         c += t[s.find(a)][s.find(k1[i1])][s.find(k2[i2])]
->         i1 = (i1 + 1) % len(k1)
->         i2 = (i2 + 1) % len(k2)
->     return c
-> print main(sys.argv[1], sys.argv[2], sys.argv[2][::-1])
-> -----
-> $ python Vigenere3d.py SECCON{**************************} **************
-> POR4dnyTLHBfwbxAAZhe}}ocZR3Cxcftw9
+```
+----- Vigenere3d.py
+import sys
+def _l(idx, s):
+    return s[idx:] + s[:idx]
+def main(p, k1, k2):
+    s = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdefghijklmnopqrstuvwxyz_{}"
+    t = [[_l((i+j) % len(s), s) for j in range(len(s))] for i in range(len(s))]
+    i1 = 0
+    i2 = 0
+    c = ""
+    for a in p:
+        c += t[s.find(a)][s.find(k1[i1])][s.find(k2[i2])]
+        i1 = (i1 + 1) % len(k1)
+        i2 = (i2 + 1) % len(k2)
+    return c
+print main(sys.argv[1], sys.argv[2], sys.argv[2][::-1])
+-----
+$ python Vigenere3d.py SECCON{**************************} **************
+POR4dnyTLHBfwbxAAZhe}}ocZR3Cxcftw9
+```
 
 3次元のビジュネル暗号。
 SECCON2016のビジュネル暗号が懐かしい。
