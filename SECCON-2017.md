@@ -503,6 +503,38 @@ SECCON{'un54f3'm0dul3_15_fr13ndly_70_4774ck3r5}
 
 忘れた…。適当にやるだけ。
 
+## Log search (Web, 100pt, @taretanian)
+> Log search
+> Search the flag on Elasticsearch.
+> http://logsearch.pwn.seccon.jp/
+
+指定されたURLに飛ぶと
+検索窓と、その検索結果のアクセスログ直近30件表示されます。
+そこから、flagを探す、という問題。
+問題文から、検索エンジンはElasticsearchであると思われる。
+
+たまたま自分はElasticsearchを触ったことがあったので、いろいろ検索したあと、
+フラグがあるっぽいような以下の条件で検索しました。
+* レスポンスが200
+* GETリクエスト
+* パスが/flag〜であるもの
+リクエストは以下
+`request://flag AND response:200 AND verb:GET`
+Elasticsearchの文法は以下を参照。
+https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-query-string-query.html
+
+結果に、
+/flag-b5SFKDJicSJdf6R5Dvaf2Tx5r4jWzJTX.txt
+というログが多くあるので、そこにアクセスして、flagゲット。
+
+ちなみに、挑戦していた時は、何も検索していない初期表示で上記のログが表示されていたので、
+いきなりフラグゲットできました。。。
+
+問題に検索窓があるとSQLインジェクションをしたくなりますが、
+フラグ記載の通り、Elasticsearchに対してはSQLインジェクションはほぼできないようですね。
+
+SECCON{N0SQL_1njection_for_Elasticsearch!}
+
 ## Qubic Rube (Programming, 300pt, @iasakura, )
 
 > Please continue to solve Rubic's Cube and read QR code.
