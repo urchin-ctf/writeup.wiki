@@ -124,6 +124,41 @@ print('flag: %s' % ''.join([s[m.evaluate(c).as_long()] for c in flag]))
 
 flag: SECCON{Welc0me_to_SECCON_CTF_2017}
 
+## Run me! (Programming, 100pt, @taretanian)
+
+> Run me!
+```py
+-----  RunMe.py
+import sys
+sys.setrecursionlimit(99999)
+def f(n):
+    return n if n < 2 else f(n-2) + f(n-1)
+print "SECCON{" + str(f(11011))[:32] + "}"
+-----
+
+まずは問題の通りのコードを実行してみましたが、再帰処理が深すぎるのか、
+レスポンスが返ってきません。
+
+小さい数字から試してみると、フィボナッチ数を計算している関数であることがわかる。
+
+再帰処理を使わずに、フィボナッチ数列をリストで持ちながら計算していく
+プログラムを書いて求めました。
+
+```py
+result=[]
+for x in range(11011+1):
+    if x==0:
+        result.append(0)
+    elif x==1:
+        result.append(1)
+    else:
+        temp=result[-2]+result[-1]
+        result.append(temp)
+print("SECCON{" + str(result[-1])[:32] + "}")
+```
+flag: SECCON{65076140832331717667772761541872}
+
+
 ## SHA-1 is dead (Crypto, 100pt, @m0riiiii)
 > SHA-1 is dead
 > http://sha1.pwn.seccon.jp/
