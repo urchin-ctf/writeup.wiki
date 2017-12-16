@@ -519,9 +519,8 @@ SECCON{'un54f3'm0dul3_15_fr13ndly_70_4774ck3r5}
 * GETリクエスト
 * パスが/flag〜であるもの
 リクエストは以下
-`request://flag AND response:200 AND verb:GET`
-Elasticsearchの文法は以下を参照。
-https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-query-string-query.html
+
+`request://flag AND response:200 AND verb:GET `
 
 結果に、
 /flag-b5SFKDJicSJdf6R5Dvaf2Tx5r4jWzJTX.txt
